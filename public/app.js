@@ -267,7 +267,13 @@ function visaKort() {
   const u = uppgift();
   const box = $('#svar');
   box.innerHTML = '';
-  u.alt.forEach(function (a, k) {
+  /* the cards in a new order every time: in data.js the right card is always the first */
+  const ordning = u.alt.map(function (_, k) { return k; });
+  for (let j = ordning.length - 1; j > 0; j--) {
+    const r = Math.floor(Math.random() * (j + 1)); const t = ordning[j]; ordning[j] = ordning[r]; ordning[r] = t;
+  }
+  ordning.forEach(function (k) {
+    const a = u.alt[k];
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'kort';
@@ -319,7 +325,8 @@ function kolla(k) {
   if (S.klar || S.svarat) return;
   const u = uppgift();
   const ratt = k === u.ratt;
-  const kort = $('#svar').querySelectorAll('.kort');
+  /* a card by its index in data.js, not by where it lies on the screen */
+  const kort = {}; $('#svar').querySelectorAll('.kort').forEach(function (b) { kort[b.dataset.k] = b; });
   if (ratt) {
     S.klar = true;
     S.svarat = true;
@@ -327,7 +334,7 @@ function kolla(k) {
     S.samling += 1;
     $('#stjarnText').textContent = S.stjarnor[S.niva];
     kort[k].classList.add('ratt');
-    kort.forEach(function (b) { b.disabled = true; });
+    Object.values(kort).forEach(function (b) { b.disabled = true; });
     $('#svarText').textContent = u.svar[k];
     $('#svarText').className = 'ratt';
     $('#kotte').innerHTML = kotten('firar');
