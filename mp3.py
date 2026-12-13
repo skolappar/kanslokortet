@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """mp3.py – färdiga röstfiler (sv-SE-SofieNeural via edge-tts). Kör: python3 mp3.py
 
-The files in public/ljud were re-recorded with Shipholm's voice `malin` (ElevenLabs) under the
-same names; this script (edge-tts) only makes files for new lines."""
+Every file in public/ljud was re-recorded on 2026-12-13 with Shipholm's voice `omni` (the `speak`
+tool, OmniVoice) under the same names, so the whole app has one voice. This script (edge-tts) would
+only make files for new lines – record a new line with `omni` too, or the app gets two voices."""
 import hashlib
 import json
 import os
